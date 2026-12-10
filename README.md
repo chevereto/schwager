@@ -1,2 +1,0 @@
-# schwager
-Schwager API spec
