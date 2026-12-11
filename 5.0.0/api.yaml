@@ -351,6 +351,10 @@ paths:
                 required: false
                 type: string
                 regex: '^[01]$'
+              width:
+                required: false
+                type: string
+                regex: ^\d+$
           files:
             type: 'array#map'
             parameters:

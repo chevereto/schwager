@@ -18,7 +18,7 @@ paths:
     regex: /_/api/auth/verify
     endpoints:
       POST:
-        description: 'Perform resource-specific processing on the request payload.'
+        description: 'Verify Tenants API authentication.'
         responses:
           200:
             - context: TenantsAuthVerifyPost
@@ -35,7 +35,7 @@ paths:
     regex: /_/api/config/traefik
     endpoints:
       GET:
-        description: 'Transfer a current representation of the target resource.'
+        description: 'Get the Traefik configuration for all tenants.'
         responses:
           200:
             - context: TenantsConfigTraefikGet
@@ -54,7 +54,7 @@ paths:
     regex: /_/api/tenants
     endpoints:
       GET:
-        description: 'Transfer a current representation of the target resource.'
+        description: 'List all tenants.'
         responses:
           200:
             - context: TenantsGet
@@ -113,7 +113,7 @@ paths:
           403:
             - context: 'RestrictIpAccess allow:array'
       POST:
-        description: 'Perform resource-specific processing on the request payload.'
+        description: 'Create a tenant.'
         request:
           body:
             type: 'array#map'
@@ -154,7 +154,7 @@ paths:
     regex: /_/api/tenants-plans
     endpoints:
       GET:
-        description: 'Transfer a current representation of the target resource.'
+        description: 'List all tenant plans.'
         responses:
           200:
             - context: TenantsPlansGet
@@ -169,7 +169,7 @@ paths:
           403:
             - context: 'RestrictIpAccess allow:array'
       POST:
-        description: 'Perform resource-specific processing on the request payload.'
+        description: 'Create a tenant plan.'
         request:
           body:
             type: 'array#map'
@@ -204,7 +204,7 @@ paths:
         regex: '[^/]+'
     endpoints:
       DELETE:
-        description: 'Remove all current representations of the target resource.'
+        description: 'Delete a tenant plan.'
         responses:
           204:
             - context: TenantPlanDelete
@@ -217,7 +217,7 @@ paths:
           404:
             - context: TenantPlanDelete
       GET:
-        description: 'Transfer a current representation of the target resource.'
+        description: 'Get a tenant plan.'
         responses:
           200:
             - context: TenantPlanGet
@@ -234,7 +234,7 @@ paths:
           404:
             - context: TenantPlanGet
       PATCH:
-        description: 'Apply partial modifications described in the request entity to the target resource.'
+        description: 'Update a tenant plan.'
         request:
           body:
             type: 'array#map'
@@ -264,7 +264,7 @@ paths:
         regex: '[A-Za-z0-9]{1,16}+'
     endpoints:
       DELETE:
-        description: 'Remove all current representations of the target resource.'
+        description: 'Delete a tenant.'
         request:
           body:
             type: 'array#map'
@@ -284,7 +284,7 @@ paths:
           404:
             - context: TenantDelete
       GET:
-        description: 'Transfer a current representation of the target resource.'
+        description: 'Get a tenant.'
         responses:
           200:
             - context: TenantGet
@@ -340,7 +340,7 @@ paths:
           404:
             - context: TenantGet
       PATCH:
-        description: 'Apply partial modifications described in the request entity to the target resource.'
+        description: 'Update a tenant.'
         request:
           body:
             type: 'array#map'
@@ -383,7 +383,7 @@ paths:
         regex: '[A-Za-z0-9]{1,16}+'
     endpoints:
       POST:
-        description: 'Perform resource-specific processing on the request payload.'
+        description: 'Install Chevereto for a tenant.'
         request:
           body:
             type: 'array#map'
@@ -420,7 +420,7 @@ paths:
         regex: '[A-Za-z0-9]{1,16}+'
     endpoints:
       PATCH:
-        description: 'Apply partial modifications described in the request entity to the target resource.'
+        description: 'Reset the password of a user within a tenant.'
         request:
           body:
             type: 'array#map'
