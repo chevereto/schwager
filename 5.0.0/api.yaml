@@ -8,9 +8,9 @@ securitySchemes:
     name: X-API-Key
     in: header
 paths:
-  /api/5/account:
-    name: /api/5/account
-    regex: /api/5/account
+  /api/account:
+    name: /api/account
+    regex: /api/account
     endpoints:
       GET:
         description: 'Get the account information of the currently authenticated user.'
@@ -137,9 +137,9 @@ paths:
             - context: RequireAuthenticated
           404:
             - context: AccountGet
-  /api/5/categories:
-    name: /api/5/categories
-    regex: /api/5/categories
+  /api/categories:
+    name: /api/categories
+    regex: /api/categories
     endpoints:
       GET:
         description: 'List all categories.'
@@ -216,9 +216,9 @@ paths:
             - context: CategoriesPost
           422:
             - context: CategoriesPost
-  '/api/5/categories/{id}':
-    name: '/api/5/categories/{id}'
-    regex: '^(?|/api/5/categories/(\d+))$'
+  '/api/categories/{id}':
+    name: '/api/categories/{id}'
+    regex: '^(?|/api/categories/(\d+))$'
     variables:
       id:
         regex: \d+
@@ -309,9 +309,9 @@ paths:
             - context: CategoryPatch
           422:
             - context: CategoryPatch
-  /api/5/files:
-    name: /api/5/files
-    regex: /api/5/files
+  /api/files:
+    name: /api/files
+    regex: /api/files
     endpoints:
       POST:
         description: 'Upload a file.'
@@ -820,9 +820,9 @@ paths:
             - context: FilePost
           404:
             - context: FilePost
-  '/api/5/files/{id}':
-    name: '/api/5/files/{id}'
-    regex: '^(?|/api/5/files/([^/]+))$'
+  '/api/files/{id}':
+    name: '/api/files/{id}'
+    regex: '^(?|/api/files/([^/]+))$'
     variables:
       id:
         regex: '[^/]+'
@@ -1765,9 +1765,9 @@ paths:
                             type: bool
           404:
             - context: FilePatch
-  '/api/5/files/{id}/like':
-    name: '/api/5/files/{id}/like'
-    regex: '^(?|/api/5/files/([^/]+)/like)$'
+  '/api/files/{id}/like':
+    name: '/api/files/{id}/like'
+    regex: '^(?|/api/files/([^/]+)/like)$'
     variables:
       id:
         regex: '[^/]+'
@@ -1814,9 +1814,9 @@ paths:
             - context: FileLikePut
           404:
             - context: FileLikePut
-  /api/5/storage-apis:
-    name: /api/5/storage-apis
-    regex: /api/5/storage-apis
+  /api/storage-apis:
+    name: /api/storage-apis
+    regex: /api/storage-apis
     endpoints:
       GET:
         description: 'List the enabled storage APIs.'
@@ -1841,9 +1841,9 @@ paths:
                         type: string
           403:
             - context: 'RequireRole 0:RoleName::Admin'
-  /api/5/tags:
-    name: /api/5/tags
-    regex: /api/5/tags
+  /api/tags:
+    name: /api/tags
+    regex: /api/tags
     endpoints:
       POST:
         description: 'Create a tag.'
@@ -1895,9 +1895,9 @@ paths:
             - context: 'RequireAnyRole 0:RoleName::Admin, 1:RoleName::Manager'
           409:
             - context: TagsPost
-  '/api/5/tags/{id}':
-    name: '/api/5/tags/{id}'
-    regex: '^(?|/api/5/tags/(\d+))$'
+  '/api/tags/{id}':
+    name: '/api/tags/{id}'
+    regex: '^(?|/api/tags/(\d+))$'
     variables:
       id:
         regex: \d+
@@ -1999,9 +1999,9 @@ paths:
             - context: 'RequireAnyRole 0:RoleName::Admin, 1:RoleName::Manager'
           404:
             - context: TagPatch
-  /api/5/tools/email-test:
-    name: /api/5/tools/email-test
-    regex: /api/5/tools/email-test
+  /api/tools/email-test:
+    name: /api/tools/email-test
+    regex: /api/tools/email-test
     endpoints:
       POST:
         description: 'Send a test email.'
@@ -2019,9 +2019,9 @@ paths:
             - context: EmailTestPost
           500:
             - context: EmailTestPost
-  '/api/5/tools/id-decode/{id}':
-    name: '/api/5/tools/id-decode/{id}'
-    regex: '^(?|/api/5/tools/id\-decode/([^/]+))$'
+  '/api/tools/id-decode/{id}':
+    name: '/api/tools/id-decode/{id}'
+    regex: '^(?|/api/tools/id\-decode/([^/]+))$'
     variables:
       id:
         regex: '[^/]+'
@@ -2037,9 +2037,9 @@ paths:
                 type: int
           403:
             - context: 'RequireRole 0:RoleName::Admin'
-  '/api/5/tools/id-encode/{id}':
-    name: '/api/5/tools/id-encode/{id}'
-    regex: '^(?|/api/5/tools/id\-encode/(\d+))$'
+  '/api/tools/id-encode/{id}':
+    name: '/api/tools/id-encode/{id}'
+    regex: '^(?|/api/tools/id\-encode/(\d+))$'
     variables:
       id:
         regex: \d+
@@ -2055,9 +2055,9 @@ paths:
                 type: string
           403:
             - context: 'RequireRole 0:RoleName::Admin'
-  /api/5/tools/stats-totals-rebuild:
-    name: /api/5/tools/stats-totals-rebuild
-    regex: /api/5/tools/stats-totals-rebuild
+  /api/tools/stats-totals-rebuild:
+    name: /api/tools/stats-totals-rebuild
+    regex: /api/tools/stats-totals-rebuild
     endpoints:
       POST:
         description: 'Recalculate the site-wide stats totals.'
@@ -2066,9 +2066,9 @@ paths:
             - context: StatsTotalsRebuildPost
           403:
             - context: 'RequireRole 0:RoleName::Admin'
-  /api/5/tools/update-check:
-    name: /api/5/tools/update-check
-    regex: /api/5/tools/update-check
+  /api/tools/update-check:
+    name: /api/tools/update-check
+    regex: /api/tools/update-check
     endpoints:
       POST:
         description: 'Check chevereto.com for the latest release.'
@@ -2090,9 +2090,9 @@ paths:
             - context: 'RequireEnvNot code:404, message:Not found, env:array'
           503:
             - context: UpdateCheckPost
-  '/api/5/tools/user/{username}/export':
-    name: '/api/5/tools/user/{username}/export'
-    regex: '^(?|/api/5/tools/user/([^/]+)/export)$'
+  '/api/tools/user/{username}/export':
+    name: '/api/tools/user/{username}/export'
+    regex: '^(?|/api/tools/user/([^/]+)/export)$'
     variables:
       username:
         regex: '[^/]+'
@@ -2157,9 +2157,9 @@ paths:
             - context: 'RequireRole 0:RoleName::Admin'
           404:
             - context: UserExportGet
-  '/api/5/translations/{locale}':
-    name: '/api/5/translations/{locale}'
-    regex: '^(?|/api/5/translations/([^/]+))$'
+  '/api/translations/{locale}':
+    name: '/api/translations/{locale}'
+    regex: '^(?|/api/translations/([^/]+))$'
     variables:
       locale:
         regex: '[^/]+'
@@ -2179,9 +2179,9 @@ paths:
                 type: string
           404:
             - context: TranslationGet
-  /api/5/upload-storages:
-    name: /api/5/upload-storages
-    regex: /api/5/upload-storages
+  /api/upload-storages:
+    name: /api/upload-storages
+    regex: /api/upload-storages
     endpoints:
       GET:
         description: 'List all upload storages.'
@@ -2444,9 +2444,9 @@ paths:
             - context: 'RequireRole 0:RoleName::Admin'
           422:
             - context: UploadStoragesPost
-  '/api/5/upload-storages/{id}':
-    name: '/api/5/upload-storages/{id}'
-    regex: '^(?|/api/5/upload\-storages/(\d+))$'
+  '/api/upload-storages/{id}':
+    name: '/api/upload-storages/{id}'
+    regex: '^(?|/api/upload\-storages/(\d+))$'
     variables:
       id:
         regex: \d+
@@ -2720,9 +2720,9 @@ paths:
                     type: bool
           403:
             - context: 'RequireRole 0:RoleName::Admin'
-  '/api/5/upload-storages/{id}/records/migrate':
-    name: '/api/5/upload-storages/{id}/records/migrate'
-    regex: '^(?|/api/5/upload\-storages/(\d+)/records/migrate)$'
+  '/api/upload-storages/{id}/records/migrate':
+    name: '/api/upload-storages/{id}/records/migrate'
+    regex: '^(?|/api/upload\-storages/(\d+)/records/migrate)$'
     variables:
       id:
         regex: \d+
@@ -2739,9 +2739,9 @@ paths:
                 - 'Content-Type: application/json'
           403:
             - context: 'RequireRole 0:RoleName::Admin'
-  '/api/5/upload-storages/{id}/stats/rebuild':
-    name: '/api/5/upload-storages/{id}/stats/rebuild'
-    regex: '^(?|/api/5/upload\-storages/(\d+)/stats/rebuild)$'
+  '/api/upload-storages/{id}/stats/rebuild':
+    name: '/api/upload-storages/{id}/stats/rebuild'
+    regex: '^(?|/api/upload\-storages/(\d+)/stats/rebuild)$'
     variables:
       id:
         regex: \d+
@@ -2762,9 +2762,9 @@ paths:
                     type: string
           403:
             - context: 'RequireRole 0:RoleName::Admin'
-  '/api/5/users/{id}':
-    name: '/api/5/users/{id}'
-    regex: '^(?|/api/5/users/([^/]+))$'
+  '/api/users/{id}':
+    name: '/api/users/{id}'
+    regex: '^(?|/api/users/([^/]+))$'
     variables:
       id:
         regex: '[^/]+'
@@ -2858,9 +2858,9 @@ paths:
                                 type: string
           404:
             - context: UserGet
-  '/api/5/users/{id}/albums':
-    name: '/api/5/users/{id}/albums'
-    regex: '^(?|/api/5/users/([^/]+)/albums)$'
+  '/api/users/{id}/albums':
+    name: '/api/users/{id}/albums'
+    regex: '^(?|/api/users/([^/]+)/albums)$'
     variables:
       id:
         regex: '[^/]+'
@@ -3105,9 +3105,9 @@ paths:
                       - type: string
           404:
             - context: UserAlbumsGet
-  '/api/5/users/{id}/api-key':
-    name: '/api/5/users/{id}/api-key'
-    regex: '^(?|/api/5/users/([^/]+)/api\-key)$'
+  '/api/users/{id}/api-key':
+    name: '/api/users/{id}/api-key'
+    regex: '^(?|/api/users/([^/]+)/api\-key)$'
     variables:
       id:
         regex: '[^/]+'
@@ -3144,9 +3144,9 @@ paths:
             - context: UserApiKeyPost
           409:
             - context: UserApiKeyPost
-  '/api/5/users/{id}/api-key/{apiId}':
-    name: '/api/5/users/{id}/api-key/{apiId}'
-    regex: '^(?|/api/5/users/([^/]+)/api\-key/([^/]+))$'
+  '/api/users/{id}/api-key/{apiId}':
+    name: '/api/users/{id}/api-key/{apiId}'
+    regex: '^(?|/api/users/([^/]+)/api\-key/([^/]+))$'
     variables:
       apiId:
         regex: '[^/]+'
@@ -3168,9 +3168,9 @@ paths:
             - context: UserApiKeyDelete
           404:
             - context: UserApiKeyDelete
-  '/api/5/users/{id}/authenticator-app':
-    name: '/api/5/users/{id}/authenticator-app'
-    regex: '^(?|/api/5/users/([^/]+)/authenticator\-app)$'
+  '/api/users/{id}/authenticator-app':
+    name: '/api/users/{id}/authenticator-app'
+    regex: '^(?|/api/users/([^/]+)/authenticator\-app)$'
     variables:
       id:
         regex: '[^/]+'
@@ -3211,9 +3211,9 @@ paths:
             - context: UserAuthenticatorAppPost
           409:
             - context: UserAuthenticatorAppPost
-  '/api/5/users/{id}/avatar':
-    name: '/api/5/users/{id}/avatar'
-    regex: '^(?|/api/5/users/([^/]+)/avatar)$'
+  '/api/users/{id}/avatar':
+    name: '/api/users/{id}/avatar'
+    regex: '^(?|/api/users/([^/]+)/avatar)$'
     variables:
       id:
         regex: '[^/]+'
@@ -3263,9 +3263,9 @@ paths:
             - context: 'RequireNotSelf variable:id'
           404:
             - context: UserAvatarPost
-  '/api/5/users/{id}/background':
-    name: '/api/5/users/{id}/background'
-    regex: '^(?|/api/5/users/([^/]+)/background)$'
+  '/api/users/{id}/background':
+    name: '/api/users/{id}/background'
+    regex: '^(?|/api/users/([^/]+)/background)$'
     variables:
       id:
         regex: '[^/]+'
@@ -3320,9 +3320,9 @@ paths:
             - context: 'RequireNotSelf variable:id'
           404:
             - context: UserBackgroundPost
-  '/api/5/users/{id}/files':
-    name: '/api/5/users/{id}/files'
-    regex: '^(?|/api/5/users/([^/]+)/files)$'
+  '/api/users/{id}/files':
+    name: '/api/users/{id}/files'
+    regex: '^(?|/api/users/([^/]+)/files)$'
     variables:
       id:
         regex: '[^/]+'
@@ -3555,9 +3555,9 @@ paths:
                       - type: string
           404:
             - context: UserFilesGet
-  '/api/5/users/{id}/follow':
-    name: '/api/5/users/{id}/follow'
-    regex: '^(?|/api/5/users/([^/]+)/follow)$'
+  '/api/users/{id}/follow':
+    name: '/api/users/{id}/follow'
+    regex: '^(?|/api/users/([^/]+)/follow)$'
     variables:
       id:
         regex: '[^/]+'
@@ -3608,9 +3608,9 @@ paths:
             - context: UserFollowPut
           404:
             - context: UserFollowPut
-  '/api/5/users/{id}/followers':
-    name: '/api/5/users/{id}/followers'
-    regex: '^(?|/api/5/users/([^/]+)/followers)$'
+  '/api/users/{id}/followers':
+    name: '/api/users/{id}/followers'
+    regex: '^(?|/api/users/([^/]+)/followers)$'
     variables:
       id:
         regex: '[^/]+'
@@ -3746,9 +3746,9 @@ paths:
             - context: 'RequireSetting code:403, message:Followers are currently disabled, setting:array'
           404:
             - context: UserFollowersGet
-  '/api/5/users/{id}/following':
-    name: '/api/5/users/{id}/following'
-    regex: '^(?|/api/5/users/([^/]+)/following)$'
+  '/api/users/{id}/following':
+    name: '/api/users/{id}/following'
+    regex: '^(?|/api/users/([^/]+)/following)$'
     variables:
       id:
         regex: '[^/]+'
@@ -3884,9 +3884,9 @@ paths:
             - context: 'RequireSetting code:403, message:Followers are currently disabled, setting:array'
           404:
             - context: UserFollowingGet
-  '/api/5/users/{id}/liked/albums':
-    name: '/api/5/users/{id}/liked/albums'
-    regex: '^(?|/api/5/users/([^/]+)/liked/albums)$'
+  '/api/users/{id}/liked/albums':
+    name: '/api/users/{id}/liked/albums'
+    regex: '^(?|/api/users/([^/]+)/liked/albums)$'
     variables:
       id:
         regex: '[^/]+'
@@ -4133,9 +4133,9 @@ paths:
             - context: 'RequireSetting code:403, message:Likes are currently disabled, setting:array'
           404:
             - context: UserLikedAlbumsGet
-  '/api/5/users/{id}/liked/files':
-    name: '/api/5/users/{id}/liked/files'
-    regex: '^(?|/api/5/users/([^/]+)/liked/files)$'
+  '/api/users/{id}/liked/files':
+    name: '/api/users/{id}/liked/files'
+    regex: '^(?|/api/users/([^/]+)/liked/files)$'
     variables:
       id:
         regex: '[^/]+'
@@ -4370,9 +4370,9 @@ paths:
             - context: 'RequireSetting code:403, message:Likes are currently disabled, setting:array'
           404:
             - context: UserLikedFilesGet
-  '/api/5/users/{id}/password':
-    name: '/api/5/users/{id}/password'
-    regex: '^(?|/api/5/users/([^/]+)/password)$'
+  '/api/users/{id}/password':
+    name: '/api/users/{id}/password'
+    regex: '^(?|/api/users/([^/]+)/password)$'
     variables:
       id:
         regex: '[^/]+'
@@ -4395,9 +4395,9 @@ paths:
             - context: UserPasswordPut
           404:
             - context: UserPasswordPut
-  '/api/5/users/{id}/search/albums':
-    name: '/api/5/users/{id}/search/albums'
-    regex: '^(?|/api/5/users/([^/]+)/search/albums)$'
+  '/api/users/{id}/search/albums':
+    name: '/api/users/{id}/search/albums'
+    regex: '^(?|/api/users/([^/]+)/search/albums)$'
     variables:
       id:
         regex: '[^/]+'
@@ -4644,9 +4644,9 @@ paths:
                       - type: string
           404:
             - context: UserSearchAlbumsGet
-  '/api/5/users/{id}/search/files':
-    name: '/api/5/users/{id}/search/files'
-    regex: '^(?|/api/5/users/([^/]+)/search/files)$'
+  '/api/users/{id}/search/files':
+    name: '/api/users/{id}/search/files'
+    regex: '^(?|/api/users/([^/]+)/search/files)$'
     variables:
       id:
         regex: '[^/]+'
@@ -4881,9 +4881,9 @@ paths:
                       - type: string
           404:
             - context: UserSearchFilesGet
-  '/api/5/users/{id}/settings':
-    name: '/api/5/users/{id}/settings'
-    regex: '^(?|/api/5/users/([^/]+)/settings)$'
+  '/api/users/{id}/settings':
+    name: '/api/users/{id}/settings'
+    regex: '^(?|/api/users/([^/]+)/settings)$'
     variables:
       id:
         regex: '[^/]+'
