@@ -9,7 +9,7 @@ securitySchemes:
     in: header
   signature:
     type: apiKey
-    description: 'Hex-encoded HMAC-SHA256 of the raw request body. See https://v5-docs.chevereto.com/api/4/tenants#request-signing'
+    description: 'Hex-encoded HMAC-SHA256 of the raw request body. See https://v5-docs.chevereto.com/api/tenants/signing'
     name: X-Signature
     in: header
 paths:
