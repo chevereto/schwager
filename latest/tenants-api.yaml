@@ -1,6 +1,6 @@
 api: chevereto-tenants-api
 name: 'Chevereto Tenants API'
-version: 5.0.0
+version: 5.0.1
 securitySchemes:
   apiKey:
     type: apiKey
