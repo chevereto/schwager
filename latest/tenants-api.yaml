@@ -1,6 +1,6 @@
 api: chevereto-tenants-api
 name: 'Chevereto Tenants API'
-version: 5.0.1
+version: 5.0.2
 securitySchemes:
   apiKey:
     type: apiKey
@@ -20,10 +20,8 @@ paths:
       POST:
         description: 'Verify Tenants API authentication.'
         responses:
-          200:
+          204:
             - context: TenantsAuthVerifyPost
-              headers:
-                - 'Content-Type: application/json'
           400:
             - context: 'SignedRequest secret:<redacted>'
           401:
