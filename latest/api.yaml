@@ -1,6 +1,6 @@
 api: chevereto-api
 name: 'Chevereto API'
-version: 5.0.2
+version: 5.0.3
 securitySchemes:
   apiKey:
     type: apiKey
